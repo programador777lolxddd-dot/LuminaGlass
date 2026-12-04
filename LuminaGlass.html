@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuminaGlass — Estudio Fotográfico LiquidGlass</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      --bg-studio: #090c12;
+      --glass-bg: rgba(24, 30, 44, 0.56);
+      --glass-bg-strong: rgba(20, 26, 38, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.22);
+      --glass-highlight: rgba(255, 255, 255, 0.38);
+      --accent-blue: #3b82f6;
+      --accent-cyan: #06b6d4;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100dvh;
+      max-height: 100dvh;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 15%, #162038 0%, #090c12 52%, #06080d 100%);
+      color: #f8fafc;
+    }
+
+    /* LiquidGlass surface */
+    .liquid-glass {
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 100%), var(--glass-bg);
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        inset 0 1px 0 0 var(--glass-highlight),
+        inset 0 -1px 0 0 rgba(255, 255, 255, 0.06),
+        0 18px 42px -12px rgba(0, 0, 0, 0.65);
+    }
+
+    .liquid-glass-pill {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 100%), var(--glass-bg-strong);
+      backdrop-filter: blur(26px) saturate(190%);
+      -webkit-backdrop-filter: blur(26px) saturate(190%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        inset 0 1.5px 0 0 rgba(255, 255, 255, 0.42),
+        0 20px 50px -10px rgba(0, 0, 0, 0.75);
+    }
+
+    @media (prefers-reduced-transparency: reduce) {
+      .liquid-glass, .liquid-glass-pill {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #151b28;
+      }
+    }
+
+    /* Primary Enhance Button */
+    .btn-enhance {
+      background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        0 8px 24px -4px rgba(59, 130, 246, 0.55);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+    }
+
+    .btn-enhance:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 12px 28px -4px rgba(6, 182, 212, 0.65);
+    }
+
+    .btn-enhance:active {
+      transform: scale(0.97);
+    }
+
+    /* Skeleton Shimmer Animation */
+    .skeleton-shimmer {
+      position: relative;
+      overflow: hidden;
+      background: #171e2e;
+    }
+
+    .skeleton-shimmer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      transform: translateX(-100%);
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.08) 45%,
+        rgba(255, 255, 255, 0.14) 50%,
+        rgba(255, 255, 255, 0.08) 55%,
+        transparent 100%
+      );
+      animation: shimmer 1.25s infinite;
+    }
+
+    @keyframes shimmer {
+      100% {
+        transform: translateX(100%);
+      }
+    }
+
+    /* Custom Range Sliders */
+    input[type="range"].studio-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.16);
+      outline: none;
+      cursor: pointer;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #3b82f6;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+
+    input[type="range"].studio-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    input[type="range"].studio-slider::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2px solid #3b82f6;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+    }
+
+    /* Split comparison handle */
+    .split-handle {
+      touch-action: none;
+      cursor: ew-resize;
+    }
+
+    .dropzone-active {
+      outline: 2px dashed #38bdf8;
+      outline-offset: -8px;
+      background-color: rgba(56, 189, 248, 0.08);
+    }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] max-h-[100dvh] overflow-hidden select-none">
+
+  <!-- Hidden File Input -->
+  <input type="file" id="fileInput" accept="image/jpeg,image/png,image/webp,image/avif,image/gif,image/*" class="hidden" />
+
+  <!-- Top LiquidGlass Navigation Bar -->
+  <header class="shrink-0 z-30 px-3 pt-2.5 sm:px-6 sm:pt-3">
+    <div class="liquid-glass mx-auto max-w-6xl rounded-2xl px-3 py-2.5 sm:px-5 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-cyan-400 flex items-center justify-center shadow-lg shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5 text-white"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-semibold tracking-tight text-white truncate">LuminaGlass</h1>
+          <p class="text-[11px] text-slate-300 hidden sm:block truncate">Estudio fotográfico de cristal líquido</p>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <button id="btnUploadTop" type="button" class="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium text-white transition border border-white/15" title="Subir imagen desde tu dispositivo">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Subir foto</span>
+        </button>
+
+        <button id="btnHelp" type="button" class="p-2 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 transition border border-white/10" title="Ayuda y tutorial rápido" aria-label="Ayuda y tutorial rápido">
+          <i data-lucide="help-circle" class="w-4 h-4 sm:w-5 sm:h-5"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Photo Canvas Stage -->
+  <main id="dropZone" class="flex-1 min-h-0 flex flex-col items-center justify-center px-3 py-2 sm:px-6 sm:py-3 relative overflow-hidden">
+    <!-- Canvas Frame -->
+    <div id="stageWrapper" class="relative w-full flex-1 min-h-0 max-w-5xl rounded-3xl overflow-hidden border border-white/15 bg-slate-950/70 shadow-2xl flex items-center justify-center">
+
+      <!-- Empty Upload State (shown until user uploads a photo) -->
+      <div id="emptyUploadState" class="flex flex-col items-center justify-center text-center px-6 py-12 max-w-md mx-auto">
+        <div class="w-16 h-16 rounded-3xl liquid-glass flex items-center justify-center mb-4">
+          <i data-lucide="image-plus" class="w-8 h-8 text-cyan-300"></i>
+        </div>
+        <h2 class="text-lg sm:text-xl font-semibold text-white mb-2">Sube tu foto y la IA la mejora al instante</h2>
+        <p class="text-xs sm:text-sm text-slate-300 mb-6 leading-relaxed">
+          Sin configuraciones ni ajustes complicados. Arrastra una imagen, pégala con Ctrl+V o selecciónala desde tu dispositivo (JPG, PNG, WebP, AVIF).
+        </p>
+        <button id="btnUploadEmpty" type="button" class="btn-enhance flex items-center gap-2 px-6 py-3 rounded-2xl text-sm font-semibold text-white cursor-pointer">
+          <i data-lucide="upload" class="w-4 h-4"></i>
+          <span>Seleccionar fotografía</span>
+        </button>
+      </div>
+
+      <!-- Skeleton Loading Overlay -->
+      <div id="skeletonOverlay" class="hidden absolute inset-0 z-20 flex flex-col items-center justify-center p-6 bg-slate-950/90">
+        <div class="w-full h-full max-w-3xl max-h-96 rounded-2xl skeleton-shimmer border border-white/10 flex flex-col justify-between p-5">
+          <div class="flex items-center justify-between">
+            <div class="w-28 h-6 rounded-full skeleton-shimmer bg-white/10"></div>
+            <div class="w-20 h-6 rounded-full skeleton-shimmer bg-white/10"></div>
+          </div>
+          <div class="flex flex-col items-center gap-3 my-auto">
+            <div class="w-12 h-12 rounded-2xl skeleton-shimmer bg-white/10"></div>
+            <p class="text-xs sm:text-sm font-medium text-slate-300 tracking-wide">La IA está analizando y mejorando tu fotografía...</p>
+          </div>
+          <div class="flex justify-center gap-3">
+            <div class="w-24 h-8 rounded-full skeleton-shimmer bg-white/10"></div>
+            <div class="w-24 h-8 rounded-full skeleton-shimmer bg-white/10"></div>
+            <div class="w-24 h-8 rounded-full skeleton-shimmer bg-white/10"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Stage -->
+      <div id="compareContainer" class="hidden relative w-full h-full flex items-center justify-center overflow-hidden">
+        <div id="zoomLayer" class="relative w-full h-full flex items-center justify-center transition-transform duration-75 ease-out" style="transform: translate(0px, 0px) scale(1); transform-origin: center center;">
+          <!-- Enhanced Canvas (Background / Full Layer) -->
+          <canvas id="enhancedCanvas" class="max-w-full max-h-full w-auto h-auto block object-contain"></canvas>
+
+          <!-- Original Canvas (Clipped Left Layer for Before/After) -->
+          <div id="beforeClip" class="absolute inset-0 flex items-center justify-center pointer-events-none" style="clip-path: inset(0 50% 0 0);">
+            <canvas id="originalCanvas" class="max-w-full max-h-full w-auto h-auto block object-contain"></canvas>
+          </div>
+        </div>
+
+        <!-- Split Divider Line & Handle -->
+        <div id="splitLine" class="split-handle absolute top-0 bottom-0 z-10 flex items-center justify-center" style="left: 50%; transform: translateX(-50%); width: 32px;">
+          <div class="w-0.5 h-full bg-white/85 shadow-[0_0_12px_rgba(0,0,0,0.8)]"></div>
+          <div class="absolute w-9 h-9 rounded-full liquid-glass-pill flex items-center justify-center text-white shadow-xl">
+            <i data-lucide="chevrons-left-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <!-- Corner Labels -->
+        <div id="labelBefore" class="absolute top-3 left-3 z-10 px-2.5 py-1 rounded-full liquid-glass text-[11px] font-medium text-slate-100 pointer-events-none">
+          Original
+        </div>
+        <div id="labelAfter" class="absolute top-3 right-3 z-10 px-2.5 py-1 rounded-full liquid-glass text-[11px] font-medium text-cyan-200 pointer-events-none">
+          Mejorada
+        </div>
+      </div>
+    </div>
+
+    <!-- Image Info & Quick Compare Strip -->
+    <div class="w-full max-w-5xl mt-3 flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-slate-300">
+      <div class="flex items-center gap-2">
+        <span id="imageMeta" class="font-medium text-slate-200">Sin fotografía cargada</span>
+        <span class="text-slate-500">•</span>
+        <span class="hidden sm:inline text-slate-400">Arrastra cualquier foto aquí o pégala con Ctrl+V</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <div class="flex items-center bg-white/5 rounded-xl border border-white/10 p-0.5">
+          <button id="btnZoomOut" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-slate-200 transition" title="Alejar" aria-label="Alejar">
+            <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+          </button>
+          <button id="btnZoomReset" type="button" class="px-2 py-1 text-[11px] font-semibold text-cyan-200 hover:text-white tabular-nums" title="Restablecer zoom">100%</button>
+          <button id="btnZoomIn" type="button" class="p-1.5 rounded-lg hover:bg-white/15 text-slate-200 transition" title="Agrandar (Zoom)" aria-label="Agrandar">
+            <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+          </button>
+        </div>
+
+        <button id="btnToggleCompare" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium transition border border-white/10">
+          <i data-lucide="split-square-horizontal" class="w-3.5 h-3.5 text-cyan-300"></i>
+          <span id="compareModeText">Divisor activo</span>
+        </button>
+        <button id="btnHoldOriginal" type="button" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/15 text-slate-200 font-medium transition border border-white/10">
+          <i data-lucide="eye" class="w-3.5 h-3.5"></i>
+          <span>Mantener para ver original</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Floating LiquidGlass Bottom Control Dock (Zero-Config AI First) -->
+  <footer class="shrink-0 z-30 px-3 pb-2.5 sm:px-6 sm:pb-3">
+    <div class="liquid-glass-pill mx-auto max-w-4xl rounded-3xl p-3 sm:p-4">
+      <!-- AI Auto-Configuration Status Strip -->
+      <div id="aiStatusBar" class="hidden flex items-center justify-between gap-2 pb-2.5 mb-2.5 border-b border-white/10 text-xs">
+        <div class="flex items-center gap-2 text-cyan-200 min-w-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span id="aiSummaryText" class="truncate font-medium">IA lista: optimización automática aplicada</span>
+        </div>
+        <button id="btnToggleManual" type="button" class="text-[11px] font-medium text-slate-300 hover:text-white underline underline-offset-2 shrink-0">
+          Ajuste fino
+        </button>
+      </div>
+
+      <!-- Primary Actions Row -->
+      <div class="flex flex-wrap items-center justify-between gap-2.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btnAutoEnhance" type="button" class="btn-enhance flex items-center gap-2 px-5 py-2.5 rounded-2xl text-sm font-semibold text-white cursor-pointer">
+            <i data-lucide="sparkles" class="w-4 h-4"></i>
+            <span>Mejorar con IA</span>
+          </button>
+
+          <button id="btnUploadDock" type="button" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-cyan-500/20 hover:bg-cyan-500/30 text-xs sm:text-sm font-medium text-cyan-200 transition border border-cyan-400/30">
+            <i data-lucide="image-plus" class="w-4 h-4"></i>
+            <span>Subir tu foto</span>
+          </button>
+
+          <button id="btnReset" type="button" class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-xs sm:text-sm font-medium text-slate-200 transition border border-white/10">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Original</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="btnExportModal" type="button" class="flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-white text-slate-900 hover:bg-slate-100 text-xs sm:text-sm font-semibold transition shadow-lg">
+            <i data-lucide="share-2" class="w-4 h-4"></i>
+            <span>Exportar / Compartir</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Optional Manual Sliders (Hidden by default for true zero-config experience) -->
+      <div id="manualSlidersPanel" class="hidden grid grid-cols-2 sm:grid-cols-5 gap-3 sm:gap-4 pt-3 mt-3 border-t border-white/10">
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="sliderBrightness" class="font-medium text-slate-200 flex items-center gap-1">
+              <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-300"></i> Luz
+            </label>
+            <span id="valBrightness" class="text-cyan-300 font-semibold tabular-nums">0</span>
+          </div>
+          <input id="sliderBrightness" type="range" min="-50" max="50" value="0" class="studio-slider" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="sliderContrast" class="font-medium text-slate-200 flex items-center gap-1">
+              <i data-lucide="contrast" class="w-3.5 h-3.5 text-blue-300"></i> Contraste
+            </label>
+            <span id="valContrast" class="text-cyan-300 font-semibold tabular-nums">0</span>
+          </div>
+          <input id="sliderContrast" type="range" min="-50" max="60" value="0" class="studio-slider" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="sliderSharpness" class="font-medium text-slate-200 flex items-center gap-1">
+              <i data-lucide="focus" class="w-3.5 h-3.5 text-emerald-300"></i> Nitidez
+            </label>
+            <span id="valSharpness" class="text-cyan-300 font-semibold tabular-nums">0</span>
+          </div>
+          <input id="sliderSharpness" type="range" min="0" max="100" value="0" class="studio-slider" />
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <label for="sliderSaturation" class="font-medium text-slate-200 flex items-center gap-1">
+              <i data-lucide="palette" class="w-3.5 h-3.5 text-pink-300"></i> Color vivo
+            </label>
+            <span id="valSaturation" class="text-cyan-300 font-semibold tabular-nums">0</span>
+          </div>
+          <input id="sliderSaturation" type="range" min="-50" max="60" value="0" class="studio-slider" />
+        </div>
+
+        <div class="flex flex-col gap-1.5 col-span-2 sm:col-span-1">
+          <div class="flex items-center justify-between text-xs">
+            <label for="sliderWarmth" class="font-medium text-slate-200 flex items-center gap-1">
+              <i data-lucide="flame" class="w-3.5 h-3.5 text-orange-300"></i> Calidez
+            </label>
+            <span id="valWarmth" class="text-cyan-300 font-semibold tabular-nums">0</span>
+          </div>
+          <input id="sliderWarmth" type="range" min="-40" max="40" value="0" class="studio-slider" />
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Help & Tutorials Modal -->
+  <div id="helpModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="liquid-glass-pill w-full max-w-lg rounded-3xl p-6 text-slate-100 relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="book-open" class="w-5 h-5 text-cyan-300"></i>
+          Guía rápida de LuminaGlass
+        </h2>
+        <button id="btnCloseHelp" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm text-slate-200">
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <h3 class="font-semibold text-white mb-1">1. Sube cualquier fotografía</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">Arrastra una imagen (JPG, PNG, WebP o AVIF) directamente sobre la pantalla, pulsa "Subir foto" o pega una imagen desde tu portapapeles. Todo se procesa al instante en tu navegador.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <h3 class="font-semibold text-white mb-1">2. La IA la optimiza automáticamente</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">Al subir tu foto, el motor inteligente analiza iluminación, balance de color y nitidez para configurarla solo, sin que tengas que mover nada.</p>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-white/5 border border-white/10">
+          <h3 class="font-semibold text-white mb-1">3. Compara, guarda y comparte</h3>
+          <p class="text-slate-300 text-xs leading-relaxed">Mueve la línea central para comparar el antes y el después, y exporta tu fotografía mejorada con el tamaño ideal para Instagram, X o WhatsApp.</p>
+        </div>
+      </div>
+
+      <button id="btnGotItHelp" type="button" class="mt-5 w-full py-2.5 rounded-2xl btn-enhance text-sm font-semibold text-white">
+        Entendido, volver al estudio
+      </button>
+    </div>
+  </div>
+
+  <!-- Export & Social Share Modal -->
+  <div id="exportModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="liquid-glass-pill w-full max-w-md rounded-3xl p-6 text-slate-100 relative">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-lg font-bold text-white flex items-center gap-2">
+          <i data-lucide="download" class="w-5 h-5 text-cyan-300"></i>
+          Exportar y compartir
+        </h2>
+        <button id="btnCloseExport" type="button" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-sm">
+        <div>
+          <p class="text-xs font-medium text-slate-300 mb-2">Formato de salida</p>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" data-format="image/jpeg" class="export-fmt-btn py-2 rounded-xl bg-blue-500/30 border border-blue-400 text-white font-semibold text-xs">JPG</button>
+            <button type="button" data-format="image/png" class="export-fmt-btn py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-medium text-xs">PNG</button>
+            <button type="button" data-format="image/webp" class="export-fmt-btn py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-medium text-xs">WebP</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <p class="text-xs font-medium text-slate-300">Tamaño de descarga (1% – 400%)</p>
+            <span id="exportDimsText" class="text-xs font-semibold text-cyan-300 tabular-nums">100%</span>
+          </div>
+          <input id="exportScaleSlider" type="range" min="1" max="400" value="100" class="studio-slider mb-2" />
+          <div class="grid grid-cols-4 gap-1.5">
+            <button type="button" data-scale-pct="1" class="export-scale-btn py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-medium text-[11px]">1%</button>
+            <button type="button" data-scale-pct="50" class="export-scale-btn py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-medium text-[11px]">50%</button>
+            <button type="button" data-scale-pct="100" class="export-scale-btn py-1.5 rounded-lg bg-blue-500/30 border border-blue-400 text-white font-semibold text-[11px]">100%</button>
+            <button type="button" data-scale-pct="200" class="export-scale-btn py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-medium text-[11px]">200%</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="text-xs font-medium text-slate-300 mb-2">Recorte para redes sociales</p>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" data-ratio="original" class="export-ratio-btn py-2 px-3 rounded-xl bg-blue-500/30 border border-blue-400 text-white font-semibold text-xs text-left">Original (Sin recorte)</button>
+            <button type="button" data-ratio="1:1" class="export-ratio-btn py-2 px-3 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-medium text-xs text-left">Instagram Cuadrado (1:1)</button>
+            <button type="button" data-ratio="4:5" class="export-ratio-btn py-2 px-3 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-medium text-xs text-left">Instagram Retrato (4:5)</button>
+            <button type="button" data-ratio="16:9" class="export-ratio-btn py-2 px-3 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-medium text-xs text-left">Panorámica / X (16:9)</button>
+          </div>
+        </div>
+
+        <div class="pt-2 flex flex-col gap-2.5">
+          <button id="btnDownloadFinal" type="button" class="w-full py-3 rounded-2xl btn-enhance text-sm font-semibold text-white flex items-center justify-center gap-2">
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Descargar fotografía mejorada</span>
+          </button>
+          <button id="btnNativeShare" type="button" class="w-full py-2.5 rounded-2xl bg-white/10 hover:bg-white/20 text-sm font-medium text-white border border-white/15 flex items-center justify-center gap-2">
+            <i data-lucide="share" class="w-4 h-4 text-cyan-300"></i>
+            <span>Compartir en redes / dispositivos</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- Toast Notification -->
+  <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-2xl liquid-glass-pill text-xs sm:text-sm font-medium text-white flex items-center gap-2 shadow-2xl">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400 shrink-0"></i>
+    <span id="toastText">Listo</span>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        img: null,
+        fileName: 'mi-foto',
+        brightness: 0,
+        contrast: 0,
+        sharpness: 0,
+        saturation: 0,
+        warmth: 0,
+        autoLevels: false,
+        pLow: 0,
+        pHigh: 255,
+        wbR: 1,
+        wbG: 1,
+        wbB: 1,
+        aiMode: 'none', // 'none' | 'auto' | 'ultra' 
+        splitPos: 50,
+        splitActive: true,
+        holdingOriginal: false,
+        exportFormat: 'image/jpeg',
+        exportRatio: 'original',
+        exportScale: 1,
+        zoom: 1,
+        panX: 0,
+        panY: 0
+      };
+
+      // DOM elements
+      const fileInput = document.getElementById('fileInput');
+      const dropZone = document.getElementById('dropZone');
+      const skeletonOverlay = document.getElementById('skeletonOverlay');
+      const originalCanvas = document.getElementById('originalCanvas');
+      const enhancedCanvas = document.getElementById('enhancedCanvas');
+      const beforeClip = document.getElementById('beforeClip');
+      const splitLine = document.getElementById('splitLine');
+      const labelBefore = document.getElementById('labelBefore');
+      const labelAfter = document.getElementById('labelAfter');
+      const compareContainer = document.getElementById('compareContainer');
+      const imageMeta = document.getElementById('imageMeta');
+
+      // Sliders
+      const sliders = {
+        brightness: document.getElementById('sliderBrightness'),
+        contrast: document.getElementById('sliderContrast'),
+        sharpness: document.getElementById('sliderSharpness'),
+        saturation: document.getElementById('sliderSaturation'),
+        warmth: document.getElementById('sliderWarmth')
+      };
+      const sliderVals = {
+        brightness: document.getElementById('valBrightness'),
+        contrast: document.getElementById('valContrast'),
+        sharpness: document.getElementById('valSharpness'),
+        saturation: document.getElementById('valSaturation'),
+        warmth: document.getElementById('valWarmth')
+      };
+
+      // Offscreen buffer for fast real-time preview
+      const workCanvas = document.createElement('canvas');
+      const workCtx = workCanvas.getContext('2d', { willReadFrequently: true });
+      let baseImageData = null;
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        document.getElementById('toastText').textContent = msg;
+        toast.classList.remove('hidden');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toast.classList.add('hidden'), 2600);
+      }
+
+
+
+      function setSkeleton(visible) {
+        if (visible) {
+          skeletonOverlay.classList.remove('hidden');
+        } else {
+          skeletonOverlay.classList.add('hidden');
+        }
+      }
+
+      function loadImageFromSrc(src, displayName) {
+        setSkeleton(true);
+        const img = new Image();
+        img.onload = function () {
+          setTimeout(() => {
+            state.img = img;
+            state.fileName = displayName || 'foto-mejorada';
+            document.getElementById('emptyUploadState').classList.add('hidden');
+            compareContainer.classList.remove('hidden');
+            resetZoom();
+            setupCanvases(img);
+            autoEnhance(true);
+            document.getElementById('aiStatusBar').classList.remove('hidden');
+            imageMeta.textContent = `${state.fileName} • ${img.naturalWidth} × ${img.naturalHeight} px`;
+            setSkeleton(false);
+          }, 380);
+        };
+        img.onerror = function () {
+          setSkeleton(false);
+          showToast('No se pudo abrir esta imagen. Prueba con JPG o PNG.');
+        };
+        img.src = src;
+      }
+
+      function setupCanvases(img) {
+        // Preview resolution capped at 1280px max edge for instant 60fps sliders
+        const maxDim = 1280;
+        let w = img.naturalWidth;
+        let h = img.naturalHeight;
+        if (w > maxDim || h > maxDim) {
+          const ratio = Math.min(maxDim / w, maxDim / h);
+          w = Math.round(w * ratio);
+          h = Math.round(h * ratio);
+        }
+
+        originalCanvas.width = w;
+        originalCanvas.height = h;
+        enhancedCanvas.width = w;
+        enhancedCanvas.height = h;
+        workCanvas.width = w;
+        workCanvas.height = h;
+
+        const origCtx = originalCanvas.getContext('2d');
+        origCtx.drawImage(img, 0, 0, w, h);
+
+        workCtx.drawImage(img, 0, 0, w, h);
+        baseImageData = workCtx.getImageData(0, 0, w, h);
+      }
+
+      function applyPipelineToImageData(sourceData, targetCtx, w, h, params) {
+        const src = sourceData.data;
+        const out = targetCtx.createImageData(w, h);
+        const dst = out.data;
+
+        const useLevels = params.autoLevels && params.pHigh > params.pLow + 10;
+        const levelScale = useLevels ? 255 / (params.pHigh - params.pLow) : 1;
+        const levelLow = useLevels ? params.pLow : 0;
+
+        const brightOffset = params.brightness * 1.45;
+        const contrastAmt = params.contrast / 50; // -1 to +1.2
+        const satFactor = 1 + (params.saturation / 85);
+        const warmOffset = params.warmth * 0.85;
+
+        for (let i = 0; i < src.length; i += 4) {
+          let r = src[i];
+          let g = src[i + 1];
+          let b = src[i + 2];
+
+          // 1. AI Auto White Balance & Dynamic Range Stretch
+          if (params.wbR !== 1 || params.wbG !== 1 || params.wbB !== 1) {
+            r *= params.wbR;
+            g *= params.wbG;
+            b *= params.wbB;
+          }
+          if (useLevels) {
+            r = (r - levelLow) * levelScale;
+            g = (g - levelLow) * levelScale;
+            b = (b - levelLow) * levelScale;
+          }
+
+          // 2. Smart shadow lift & highlight protection when brightness > 0
+          if (brightOffset > 0) {
+            const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+            const shadowWeight = Math.max(0.25, 1 - lum * 0.72);
+            r += brightOffset * shadowWeight;
+            g += brightOffset * shadowWeight;
+            b += brightOffset * shadowWeight;
+          } else if (brightOffset < 0) {
+            r += brightOffset;
+            g += brightOffset;
+            b += brightOffset;
+          }
+
+          // 3. Warmth balance
+          r += warmOffset;
+          g += warmOffset * 0.15;
+          b -= warmOffset;
+
+          // 4. Smooth S-curve contrast (preserves blacks & highlights)
+          if (contrastAmt !== 0) {
+            const c = contrastAmt * 0.85;
+            const nr = Math.max(0, Math.min(1, r / 255));
+            const ng = Math.max(0, Math.min(1, g / 255));
+            const nb = Math.max(0, Math.min(1, b / 255));
+            const sCurve = (v) => v + c * (v - 0.5) * (1 - Math.abs(v - 0.5) * 1.6);
+            r = sCurve(nr) * 255;
+            g = sCurve(ng) * 255;
+            b = sCurve(nb) * 255;
+          }
+
+          // 5. Vibrance-aware saturation (boosts muted tones without clipping skin/sky)
+          if (satFactor !== 1) {
+            const maxC = Math.max(r, g, b);
+            const minC = Math.min(r, g, b);
+            const curSat = maxC > 0 ? (maxC - minC) / maxC : 0;
+            const vibranceMult = 1 + (satFactor - 1) * (1 - curSat * 0.45);
+            const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+            r = lum + (r - lum) * vibranceMult;
+            g = lum + (g - lum) * vibranceMult;
+            b = lum + (b - lum) * vibranceMult;
+          }
+
+          dst[i] = r < 0 ? 0 : r > 255 ? 255 : r;
+          dst[i + 1] = g < 0 ? 0 : g > 255 ? 255 : g;
+          dst[i + 2] = b < 0 ? 0 : b > 255 ? 255 : b;
+          dst[i + 3] = src[i + 3];
+        }
+
+        // 6. Real 3x3 Unsharp Mask + Wide-Radius Micro-Contrast Clarity
+        if (params.sharpness > 0) {
+          const strength = (params.sharpness / 100) * 2.25;
+          const copy = new Uint8ClampedArray(dst);
+          for (let y = 2; y < h - 2; y++) {
+            const row = y * w;
+            const rowUp = (y - 1) * w;
+            const rowDn = (y + 1) * w;
+            const rowUp2 = (y - 2) * w;
+            const rowDn2 = (y + 2) * w;
+            for (let x = 2; x < w - 2; x++) {
+              const idx = (row + x) * 4;
+              const i1 = (rowUp + x - 1) * 4;
+              const i2 = (rowUp + x) * 4;
+              const i3 = (rowUp + x + 1) * 4;
+              const i4 = (row + x - 1) * 4;
+              const i6 = (row + x + 1) * 4;
+              const i7 = (rowDn + x - 1) * 4;
+              const i8 = (rowDn + x) * 4;
+              const i9 = (rowDn + x + 1) * 4;
+
+              // Wider 2px tap for local clarity pop
+              const w1 = (rowUp2 + x) * 4;
+              const w2 = (rowDn2 + x) * 4;
+              const w3 = (row + x - 2) * 4;
+              const w4 = (row + x + 2) * 4;
+
+              for (let c = 0; c < 3; c++) {
+                const center = copy[idx + c];
+                const blur = (
+                  copy[i1 + c] + copy[i2 + c] * 2 + copy[i3 + c] +
+                  copy[i4 + c] * 2 + center * 4 + copy[i6 + c] * 2 +
+                  copy[i7 + c] + copy[i8 + c] * 2 + copy[i9 + c]
+                ) / 16;
+                const wideBlur = (copy[w1 + c] + copy[w2 + c] + copy[w3 + c] + copy[w4 + c] + center) / 5;
+                const fineDetail = (center - blur) * strength * 2.6;
+                const clarityDetail = (center - wideBlur) * strength * 0.65;
+                const val = center + fineDetail + clarityDetail;
+                dst[idx + c] = val < 0 ? 0 : val > 255 ? 255 : val;
+              }
+            }
+          }
+        }
+
+        targetCtx.putImageData(out, 0, 0);
+      }
+
+      let renderRaf = null;
+      function renderEnhanced() {
+        if (!baseImageData) return;
+        if (renderRaf) cancelAnimationFrame(renderRaf);
+        renderRaf = requestAnimationFrame(() => {
+          const enhCtx = enhancedCanvas.getContext('2d');
+          applyPipelineToImageData(
+            baseImageData,
+            enhCtx,
+            enhancedCanvas.width,
+            enhancedCanvas.height,
+            state
+          );
+          updateCompareView();
+        });
+      }
+
+      function syncSlidersUI() {
+        ['brightness', 'contrast', 'sharpness', 'saturation', 'warmth'].forEach((key) => {
+          sliders[key].value = state[key];
+          sliderVals[key].textContent = state[key] > 0 ? `+${state[key]}` : String(state[key]);
+        });
+      }
+
+      function resetAdjustments(shouldRender = true) {
+        state.brightness = 0;
+        state.contrast = 0;
+        state.sharpness = 0;
+        state.saturation = 0;
+        state.warmth = 0;
+        state.autoLevels = false;
+        state.pLow = 0;
+        state.pHigh = 255;
+        state.wbR = 1;
+        state.wbG = 1;
+        state.wbB = 1;
+        state.aiMode = 'none';
+        syncSlidersUI();
+        if (shouldRender) renderEnhanced();
+      }
+
+      function autoEnhance(silent = false) {
+        if (!baseImageData) return;
+        const data = baseImageData.data;
+        const w = enhancedCanvas.width;
+        const h = enhancedCanvas.height;
+        const hist = new Uint32Array(256);
+        let sumR = 0, sumG = 0, sumB = 0, sumLum = 0, count = 0;
+
+        for (let i = 0; i < data.length; i += 16) {
+          const r = data[i], g = data[i + 1], b = data[i + 2];
+          const lum = Math.min(255, Math.max(0, Math.round(0.299 * r + 0.587 * g + 0.114 * b)));
+          hist[lum]++;
+          sumR += r; sumG += g; sumB += b;
+          sumLum += lum;
+          count++;
+        }
+
+        // Measure edge energy (sharpness/blur detection)
+        let edgeSum = 0, edgeCount = 0;
+        for (let y = 2; y < h - 2; y += 4) {
+          for (let x = 2; x < w - 2; x += 4) {
+            const idx = (y * w + x) * 4;
+            const rt = (y * w + x + 1) * 4;
+            const dn = ((y + 1) * w + x) * 4;
+            edgeSum += Math.abs(data[idx] - data[rt]) + Math.abs(data[idx] - data[dn]);
+            edgeCount++;
+          }
+        }
+        const avgEdge = edgeSum / Math.max(1, edgeCount);
+
+        // 2nd and 98th percentiles for dynamic range expansion
+        const lowTarget = count * 0.02;
+        const highTarget = count * 0.98;
+        let acc = 0, pLow = 0, pHigh = 255;
+        for (let b = 0; b < 256; b++) {
+          acc += hist[b];
+          if (acc >= lowTarget && pLow === 0) pLow = b;
+          if (acc >= highTarget) { pHigh = b; break; }
+        }
+
+        const avgR = sumR / count, avgG = sumG / count, avgB = sumB / count;
+        const avgGray = (avgR + avgG + avgB) / 3;
+        // Subtle gray-world white balance (50% strength to preserve natural mood)
+        state.wbR = avgR > 15 ? 1 + ((avgGray / avgR) - 1) * 0.45 : 1;
+        state.wbG = avgG > 15 ? 1 + ((avgGray / avgG) - 1) * 0.45 : 1;
+        state.wbB = avgB > 15 ? 1 + ((avgGray / avgB) - 1) * 0.45 : 1;
+
+        const avgLum = sumLum / count;
+        state.autoLevels = true;
+        state.pLow = Math.min(pLow, 65);
+        state.pHigh = Math.max(pHigh, 190);
+
+        const isUltra = !silent && state.aiMode === 'auto';
+        state.aiMode = isUltra ? 'ultra' : 'auto';
+        const boost = isUltra ? 1.35 : 1.0;
+
+        // Adaptive high-impact AI recipe
+        state.brightness = Math.round(Math.max(-8, Math.min(24, (132 - avgLum) * 0.28 * boost)));
+        state.contrast = Math.min(60, Math.round(((pHigh - pLow) < 195 ? 40 : 32) * boost));
+        state.sharpness = Math.min(100, Math.round((avgEdge < 16 ? 80 : 64) * boost));
+        state.saturation = Math.min(60, Math.round(30 * boost));
+        state.warmth = avgLum < 110 ? 8 : 3;
+
+        if (!state.splitActive) {
+          state.splitActive = true;
+          document.getElementById('compareModeText').textContent = 'Divisor activo';
+        }
+
+        const tags = [isUltra ? 'Modo Ultra HD' : 'Rango dinámico'];
+        if (Math.abs(state.wbR - 1) > 0.04 || Math.abs(state.wbB - 1) > 0.04) tags.push('balance de color');
+        if (state.brightness > 6) tags.push('recuperación de sombras');
+        tags.push('claridad y nitidez HD');
+        document.getElementById('aiSummaryText').textContent = `IA aplicada: ${tags.join(' • ')}`;
+
+        syncSlidersUI();
+        renderEnhanced();
+        if (!silent) showToast(isUltra ? 'Modo Ultra HD activado: máxima nitidez y contraste' : 'IA aplicada: calidad optimizada');
+      }
+
+      function updateCompareView() {
+        if (state.holdingOriginal) {
+          beforeClip.style.clipPath = 'inset(0 0% 0 0)';
+          splitLine.classList.add('hidden');
+          labelAfter.classList.add('hidden');
+          labelBefore.classList.remove('hidden');
+          return;
+        }
+
+        if (!state.splitActive) {
+          beforeClip.style.clipPath = 'inset(0 100% 0 0)';
+          splitLine.classList.add('hidden');
+          labelBefore.classList.add('hidden');
+          labelAfter.classList.remove('hidden');
+          return;
+        }
+
+        beforeClip.style.clipPath = `inset(0 ${100 - state.splitPos}% 0 0)`;
+        splitLine.classList.remove('hidden');
+        splitLine.style.left = `${state.splitPos}%`;
+        labelBefore.classList.remove('hidden');
+        labelAfter.classList.remove('hidden');
+      }
+
+      // Split drag interaction
+      let draggingSplit = false;
+      function updateSplitFromClientX(clientX) {
+        const rect = compareContainer.getBoundingClientRect();
+        const pct = ((clientX - rect.left) / rect.width) * 100;
+        state.splitPos = Math.max(4, Math.min(96, pct));
+        updateCompareView();
+      }
+
+      splitLine.addEventListener('pointerdown', (e) => {
+        draggingSplit = true;
+        splitLine.setPointerCapture(e.pointerId);
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (draggingSplit) updateSplitFromClientX(e.clientX);
+      });
+      window.addEventListener('pointerup', () => {
+        draggingSplit = false;
+      });
+
+      // Sliders listeners
+      ['brightness', 'contrast', 'sharpness', 'saturation', 'warmth'].forEach((key) => {
+        sliders[key].addEventListener('input', (e) => {
+          state[key] = Number(e.target.value);
+          sliderVals[key].textContent = state[key] > 0 ? `+${state[key]}` : String(state[key]);
+          renderEnhanced();
+        });
+      });
+
+
+
+      // File upload & Drag/Drop & Paste
+      function handleFile(file) {
+        if (!file || !file.type.startsWith('image/')) {
+          showToast('Selecciona un archivo de imagen válido (JPG, PNG, WebP).');
+          return;
+        }
+        const cleanName = (file.name || 'mi-foto').replace(/\.[^.]+$/, '');
+        if (window.URL && URL.createObjectURL) {
+          const objUrl = URL.createObjectURL(file);
+          loadImageFromSrc(objUrl, cleanName);
+        } else {
+          const reader = new FileReader();
+          reader.onload = (ev) => loadImageFromSrc(ev.target.result, cleanName);
+          reader.readAsDataURL(file);
+        }
+      }
+
+      function triggerUpload() {
+        fileInput.value = '';
+        fileInput.click();
+      }
+
+      document.getElementById('btnUploadTop').addEventListener('click', triggerUpload);
+      document.getElementById('btnUploadDock').addEventListener('click', triggerUpload);
+      document.getElementById('btnUploadEmpty').addEventListener('click', triggerUpload);
+      fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+      });
+
+      dropZone.addEventListener('dragover', (e) => {
+        e.preventDefault();
+        dropZone.classList.add('dropzone-active');
+      });
+      dropZone.addEventListener('dragleave', () => dropZone.classList.remove('dropzone-active'));
+      dropZone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropZone.classList.remove('dropzone-active');
+        if (e.dataTransfer.files && e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+      });
+
+      window.addEventListener('paste', (e) => {
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const item of items) {
+          if (item.type.startsWith('image/')) {
+            handleFile(item.getAsFile());
+            break;
+          }
+        }
+      });
+
+      // Action buttons
+      document.getElementById('btnAutoEnhance').addEventListener('click', () => {
+        if (!state.img) { showToast('Primero sube una fotografía'); return; }
+        autoEnhance();
+      });
+      document.getElementById('btnReset').addEventListener('click', () => {
+        resetAdjustments(true);
+        showToast('Ajustes restablecidos');
+      });
+
+      document.getElementById('btnToggleCompare').addEventListener('click', () => {
+        state.splitActive = !state.splitActive;
+        document.getElementById('compareModeText').textContent = state.splitActive ? 'Divisor activo' : 'Solo mejorada';
+        updateCompareView();
+      });
+
+      const btnHold = document.getElementById('btnHoldOriginal');
+      btnHold.addEventListener('pointerdown', () => {
+        state.holdingOriginal = true;
+        updateCompareView();
+      });
+      window.addEventListener('pointerup', () => {
+        if (state.holdingOriginal) {
+          state.holdingOriginal = false;
+          updateCompareView();
+        }
+      });
+
+      // Keyboard shortcut: Spacebar to peek original
+      window.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && e.target.tagName !== 'INPUT' && e.target.tagName !== 'BUTTON') {
+          e.preventDefault();
+          state.holdingOriginal = true;
+          updateCompareView();
+        }
+      });
+      window.addEventListener('keyup', (e) => {
+        if (e.code === 'Space' && state.holdingOriginal) {
+          state.holdingOriginal = false;
+          updateCompareView();
+        }
+      });
+
+      // Modals
+      const helpModal = document.getElementById('helpModal');
+      document.getElementById('btnHelp').addEventListener('click', () => helpModal.classList.remove('hidden'));
+      document.getElementById('btnCloseHelp').addEventListener('click', () => helpModal.classList.add('hidden'));
+      document.getElementById('btnGotItHelp').addEventListener('click', () => helpModal.classList.add('hidden'));
+
+      const exportModal = document.getElementById('exportModal');
+      document.getElementById('btnExportModal').addEventListener('click', () => {
+        if (!state.img) { showToast('Primero sube una fotografía'); return; }
+        state.exportScale = state.zoom || 1;
+        updateExportDimsPreview();
+        exportModal.classList.remove('hidden');
+      });
+      document.getElementById('btnCloseExport').addEventListener('click', () => exportModal.classList.add('hidden'));
+
+      document.querySelectorAll('.export-fmt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.exportFormat = btn.dataset.format;
+          document.querySelectorAll('.export-fmt-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'export-fmt-btn py-2 rounded-xl bg-blue-500/30 border border-blue-400 text-white font-semibold text-xs'
+              : 'export-fmt-btn py-2 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-medium text-xs';
+          });
+        });
+      });
+
+      // Zoom & Pan controls
+      const zoomLayer = document.getElementById('zoomLayer');
+      const btnZoomReset = document.getElementById('btnZoomReset');
+
+      function applyZoomTransform() {
+        state.zoom = Math.max(0.01, Math.min(4, state.zoom));
+        if (state.zoom <= 1) {
+          state.panX = 0;
+          state.panY = 0;
+        }
+        state.exportScale = state.zoom;
+        zoomLayer.style.transform = `translate(${state.panX}px, ${state.panY}px) scale(${state.zoom})`;
+        btnZoomReset.textContent = `${Math.round(state.zoom * 100)}%`;
+        compareContainer.style.cursor = state.zoom > 1 ? 'grab' : 'default';
+      }
+
+      function resetZoom() {
+        state.zoom = 1;
+        state.panX = 0;
+        state.panY = 0;
+        applyZoomTransform();
+      }
+
+      function changeZoom(delta) {
+        if (!state.img) return;
+        let next = +(state.zoom + delta).toFixed(2);
+        if (next < 0.01) next = 0.01;
+        if (next > 4) next = 4;
+        state.zoom = next;
+        applyZoomTransform();
+      }
+
+      document.getElementById('btnZoomIn').addEventListener('click', () => {
+        const step = state.zoom < 0.25 ? 0.05 : 0.25;
+        changeZoom(step);
+      });
+      document.getElementById('btnZoomOut').addEventListener('click', () => {
+        const step = state.zoom <= 0.25 ? -0.05 : -0.25;
+        changeZoom(step);
+      });
+      btnZoomReset.addEventListener('click', resetZoom);
+
+      compareContainer.addEventListener('wheel', (e) => {
+        if (!state.img) return;
+        e.preventDefault();
+        const step = state.zoom <= 0.25 ? 0.05 : 0.15;
+        changeZoom(e.deltaY < 0 ? step : -step);
+      }, { passive: false });
+
+      let panning = false;
+      let panStartX = 0, panStartY = 0;
+      compareContainer.addEventListener('pointerdown', (e) => {
+        if (!state.img || state.zoom <= 1 || e.target.closest('#splitLine')) return;
+        panning = true;
+        panStartX = e.clientX - state.panX;
+        panStartY = e.clientY - state.panY;
+        compareContainer.style.cursor = 'grabbing';
+      });
+      window.addEventListener('pointermove', (e) => {
+        if (!panning) return;
+        state.panX = e.clientX - panStartX;
+        state.panY = e.clientY - panStartY;
+        applyZoomTransform();
+      });
+      window.addEventListener('pointerup', () => {
+        if (panning) {
+          panning = false;
+          compareContainer.style.cursor = state.zoom > 1 ? 'grab' : 'default';
+        }
+      });
+
+      const exportScaleSlider = document.getElementById('exportScaleSlider');
+      const exportDimsText = document.getElementById('exportDimsText');
+
+      function updateExportDimsPreview() {
+        const pct = Math.max(1, Math.min(400, Math.round((state.exportScale || 1) * 100)));
+        exportScaleSlider.value = pct;
+        if (state.img) {
+          let w = state.img.naturalWidth;
+          let h = state.img.naturalHeight;
+          if (state.exportRatio !== 'original') {
+            const ratios = { '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9 };
+            const tr = ratios[state.exportRatio] || (w / h);
+            if (w / h > tr) w = Math.round(h * tr);
+            else h = Math.round(w / tr);
+          }
+          const outW = Math.max(1, Math.round(w * (pct / 100)));
+          const outH = Math.max(1, Math.round(h * (pct / 100)));
+          exportDimsText.textContent = `${outW} × ${outH} px (${pct}%)`;
+        } else {
+          exportDimsText.textContent = `${pct}%`;
+        }
+        document.querySelectorAll('.export-scale-btn').forEach((b) => {
+          const active = Number(b.dataset.scalePct) === pct;
+          b.className = active
+            ? 'export-scale-btn py-1.5 rounded-lg bg-blue-500/30 border border-blue-400 text-white font-semibold text-[11px]'
+            : 'export-scale-btn py-1.5 rounded-lg bg-white/5 border border-white/10 text-slate-300 font-medium text-[11px]';
+        });
+      }
+
+      exportScaleSlider.addEventListener('input', (e) => {
+        const pct = Math.max(1, Math.min(400, Number(e.target.value) || 100));
+        state.exportScale = pct / 100;
+        updateExportDimsPreview();
+      });
+
+      document.querySelectorAll('.export-scale-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const pct = Number(btn.dataset.scalePct) || 100;
+          state.exportScale = pct / 100;
+          updateExportDimsPreview();
+        });
+      });
+
+      document.querySelectorAll('.export-ratio-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.exportRatio = btn.dataset.ratio;
+          updateExportDimsPreview();
+          document.querySelectorAll('.export-ratio-btn').forEach((b) => {
+            const active = b === btn;
+            b.className = active
+              ? 'export-ratio-btn py-2 px-3 rounded-xl bg-blue-500/30 border border-blue-400 text-white font-semibold text-xs text-left'
+              : 'export-ratio-btn py-2 px-3 rounded-xl bg-white/5 border border-white/10 text-slate-300 font-medium text-xs text-left';
+          });
+        });
+      });
+
+      function buildFullResolutionExportCanvas() {
+        if (!state.img) return null;
+        const img = state.img;
+        const fullW = img.naturalWidth;
+        const fullH = img.naturalHeight;
+
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = fullW;
+        tempCanvas.height = fullH;
+        const tCtx = tempCanvas.getContext('2d', { willReadFrequently: true });
+        tCtx.drawImage(img, 0, 0, fullW, fullH);
+        const fullData = tCtx.getImageData(0, 0, fullW, fullH);
+        applyPipelineToImageData(fullData, tCtx, fullW, fullH, state);
+
+        if (state.exportRatio === 'original') {
+          if ((state.exportScale || 1) === 1) return tempCanvas;
+          const upCanvas = document.createElement('canvas');
+          upCanvas.width = Math.max(1, Math.round(fullW * state.exportScale));
+          upCanvas.height = Math.max(1, Math.round(fullH * state.exportScale));
+          const uCtx = upCanvas.getContext('2d');
+          uCtx.imageSmoothingEnabled = true;
+          uCtx.imageSmoothingQuality = 'high';
+          uCtx.drawImage(tempCanvas, 0, 0, upCanvas.width, upCanvas.height);
+          return upCanvas;
+        }
+
+        // Center crop to selected social ratio
+        const ratios = { '1:1': 1, '4:5': 4 / 5, '16:9': 16 / 9 };
+        const targetRatio = ratios[state.exportRatio] || (fullW / fullH);
+        let cropW = fullW;
+        let cropH = fullH;
+        if (fullW / fullH > targetRatio) {
+          cropW = Math.round(fullH * targetRatio);
+        } else {
+          cropH = Math.round(fullW / targetRatio);
+        }
+        const sx = Math.round((fullW - cropW) / 2);
+        const sy = Math.round((fullH - cropH) / 2);
+
+        const outCanvas = document.createElement('canvas');
+        const scale = state.exportScale || 1;
+        outCanvas.width = Math.max(1, Math.round(cropW * scale));
+        outCanvas.height = Math.max(1, Math.round(cropH * scale));
+        const oCtx = outCanvas.getContext('2d');
+        oCtx.imageSmoothingEnabled = true;
+        oCtx.imageSmoothingQuality = 'high';
+        oCtx.drawImage(tempCanvas, sx, sy, cropW, cropH, 0, 0, outCanvas.width, outCanvas.height);
+        return outCanvas;
+      }
+
+      document.getElementById('btnDownloadFinal').addEventListener('click', () => {
+        const outCanvas = buildFullResolutionExportCanvas();
+        if (!outCanvas) return;
+        const ext = state.exportFormat.split('/')[1];
+        const link = document.createElement('a');
+        link.download = `${state.fileName}-mejorada.${ext}`;
+        link.href = outCanvas.toDataURL(state.exportFormat, 0.92);
+        link.click();
+        exportModal.classList.add('hidden');
+        showToast('Fotografía descargada en resolución completa');
+      });
+
+      document.getElementById('btnNativeShare').addEventListener('click', () => {
+        const outCanvas = buildFullResolutionExportCanvas();
+        if (!outCanvas) return;
+        outCanvas.toBlob(async (blob) => {
+          if (!blob) return;
+          const file = new File([blob], `${state.fileName}-mejorada.jpg`, { type: 'image/jpeg' });
+          if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: 'Foto mejorada con LuminaGlass',
+                files: [file]
+              });
+              showToast('Compartido correctamente');
+            } catch (e) {
+              // User cancelled share
+            }
+          } else {
+            const link = document.createElement('a');
+            link.download = `${state.fileName}-redes.jpg`;
+            link.href = URL.createObjectURL(blob);
+            link.click();
+            showToast('Lista para subir a tus redes (imagen descargada)');
+          }
+          exportModal.classList.add('hidden');
+        }, 'image/jpeg', 0.92);
+      });
+
+
+
+      document.getElementById('btnToggleManual').addEventListener('click', () => {
+        const panel = document.getElementById('manualSlidersPanel');
+        const hidden = panel.classList.toggle('hidden');
+        document.getElementById('btnToggleManual').textContent = hidden ? 'Ajuste fino' : 'Ocultar ajustes';
+      });
+
+      // Init
+      if (window.lucide) lucide.createIcons();
+    })();
+  </script>
+</body>
+</html>
