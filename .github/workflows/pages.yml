@@ -23,6 +23,7 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp 404.html _site/404.html
           cp index.html _site/LuminaGlass.html
           python3 -c 'from pathlib import Path; p=Path("_site/LuminaGlass.html"); p.write_text(p.read_text().replace("<head>", "<head><script>history.replaceState(null, \"\", \"./\" + location.search + location.hash);</script>", 1))'
       - uses: actions/upload-pages-artifact@v3
