@@ -1,6 +1,11 @@
 <div align="center">
 
-# LuminaGlass
+<div align="center">
+
+  <img src="https://github.com/user-attachments/assets/597198a3-8ecd-4b2a-9a29-bef3504f78e3" width="120" alt="LuminaGlass">
+
+  # LuminaGlass
+
 
 ### Estudio fotográfico con interfaz Liquid Glass
 
@@ -15,8 +20,6 @@
 ## Vista previa
 
 Abre [`LuminaGlass.html`](LuminaGlass.html) para iniciar la aplicación. Puedes seleccionar una imagen desde el dispositivo, arrastrarla a la ventana o pegarla desde el portapapeles.
-
-> Todo el procesamiento se realiza localmente con Canvas y JavaScript. No requiere instalación ni compilación.
 
 ## Características
 
