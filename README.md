@@ -4,42 +4,38 @@
 
 ### Estudio fotográfico con interfaz Liquid Glass
 
-[![HTML](https://img.shields.io/badge/HTML-100%25-E34F26?logo=html5&logoColor=white)](LuminaGlass.html)
-[![Licencia](https://img.shields.io/badge/Licencia-Apache_2.0-blue.svg)](LICENSE)
-[![Estado](https://img.shields.io/badge/Estado-Activo-success.svg)](#)
+[![Abrir LuminaGlass](https://img.shields.io/badge/🌐_Abrir-LuminaGlass-38bdf8?style=for-the-badge)](LuminaGlass.html)
+[![HTML](https://img.shields.io/badge/HTML-100%25-E34F26?style=for-the-badge&logo=html5&logoColor=white)](LuminaGlass.html)
+[![Licencia](https://img.shields.io/badge/Licencia-Apache_2.0-blue?style=for-the-badge)](LICENSE)
 
-**LuminaGlass** es un editor de fotografías ligero que procesa las imágenes directamente en el navegador. Sin servidores, sin API externa y sin subir tus fotos a la nube.
+**LuminaGlass** convierte una fotografía directamente en el navegador: ilumina sombras, controla el color y el contraste, ofrece una comparación antes/después y permite exportar el resultado sin subir la imagen a ningún servidor.
 
 </div>
 
 ## Vista previa
 
-Abre [`LuminaGlass.html`](LuminaGlass.html) en tu navegador para iniciar el estudio. Puedes cargar una imagen, compararla con la versión original y descargar el resultado.
+Abre [`LuminaGlass.html`](LuminaGlass.html) para iniciar la aplicación. Puedes seleccionar una imagen desde el dispositivo, arrastrarla a la ventana o pegarla desde el portapapeles.
 
-> El procesamiento se realiza localmente mediante Canvas y JavaScript.
+> Todo el procesamiento se realiza localmente con Canvas y JavaScript. No requiere instalación ni compilación.
 
 ## Características
 
 - Mejora automática adaptable a iluminación, rango dinámico y nitidez
+- Modo UltrA HD para un ajuste más intenso
 - Comparación interactiva antes/después con divisor desplazable
-- Ajustes manuales de brillo, contraste, nitidez, saturación y calidez
-- Subida por selección de archivo, arrastrar y soltar o pegar desde el portapapeles
-- Vista previa con zoom y desplazamiento
-- Exportación en JPG, PNG y WebP
-- Recortes originales, cuadrados 1:1, retrato 4:5 y panorámicos 16:9
+- Vista previa de la imagen original al mantener pulsada la barra espaciadora
+- Controles manuales de brillo, contraste, nitidez, saturación y calidez
+- Zoom configurable con desplazamiento y panorámica
+- Arrastrar y soltar, selección de archivo y pegado desde el portapapeles
+- Exportación en JPEG, PNG y WebP
+- Recortes originales, 1:1, 4:5 y panorámico 16:9
 - Escala de exportación configurable entre 1% y 400%
-- Compartir mediante Web Share API cuando el navegador lo permite
-- Interfaz responsive con efecto Liquid Glass y modo de transparencia reducida
-
-## Formatos admitidos
-
-- JPG / JPEG
-- PNG
-- WebP
-- AVIF
-- GIF y otros formatos compatibles con el navegador
+- Uso compartido mediante la Web Share API cuando está disponible
+- Interfaz responsive con efecto Liquid Glass y soporte para modo de transparencia reducida
 
 ## Uso rápido
+
+### Ejecutar directamente
 
 1. Descarga o clona el repositorio:
 
@@ -48,51 +44,69 @@ git clone https://github.com/programador777lolxddd-dot/LuminaGlass.git
 cd LuminaGlass
 ```
 
-2. Abre `LuminaGlass.html` directamente en tu navegador.
+2. Abre `LuminaGlass.html` en tu navegador.
 
-3. También puedes iniciar un servidor local:
+### Ejecutar con un servidor local
 
 ```bash
 python -m http.server 8000
 ```
 
-4. Visita `http://localhost:8000/LuminaGlass.html`.
+Después visita:
 
-5. Sube una fotografía con **Seleccionar fotografía**, arrastrándola a la pantalla o usando `Ctrl+V` / `⌘V`.
+```text
+http://localhost:8000/LuminaGlass.html
+```
 
 ## Flujo de edición
 
-1. **Mejorar con IA:** calcula automáticamente una receta de ajuste basada en la imagen.
-2. **Ajuste fino:** modifica los parámetros manualmente si necesitas personalizar el resultado.
-3. **Comparación:** mueve la línea central o activa la vista original para comprobar el cambio.
-4. **Exportar:** elige formato, tamaño y proporción antes de descargar o compartir.
+1. **Subir:** selecciona o arrastra una imagen compatible.
+2. **Mejorar:** pulsa **Mejorar con IA** para generar una receta automática.
+3. **Ajustar:** usa los controles manuales para afinar el resultado.
+4. **Comparar:** mueve el divisor central o mantén pulsado el botón de vista original.
+5. **Exportar:** elige formato, tamaño, escala y proporción.
+6. **Guardar o compartir:** descarga la fotografía o usa las opciones nativas del navegador.
 
-## Controles útiles
+## Controles
 
 | Acción | Control |
 |---|---|
-| Subir fotografía | Botón **Subir foto** |
-| Ver original | Mantén pulsado **Mantener para ver original** |
-| Vista original mediante teclado | Mantén presionada la barra espaciadora |
-| Alternar comparación | **Divisor activo** / **Solo mejorada** |
+| Subir una fotografía | **Subir foto** |
+| Mejorar automáticamente | **Mejorar con IA** |
+| Restaurar ajustes | **Original** |
+| Ver temporalmente la imagen original | Mantener pulsada la barra espaciadora |
+| Comparar ambas versiones | Divisor desplazable |
+| Alternar el modo comparación | **Divisor activo** / **Solo mejorada** |
 | Zoom | Controles `+` y `−` o rueda del ratón |
-| Mostrar ajustes | **Ajuste fino** |
+| Ajustes manuales | **Ajuste fino** |
+
+## Formatos admitidos
+
+- JPEG / JPG
+- PNG
+- WebP
+- AVIF
+- GIF y otros formatos compatibles con el navegador
+
+La compatibilidad con AVIF, GIF y determinados formatos puede variar según el navegador utilizado.
 
 ## Tecnologías
 
 - HTML5
 - CSS moderno
-- JavaScript nativo
+- JavaScript sin frameworks
 - Canvas 2D API
 - Tailwind CSS mediante CDN
 - Lucide Icons mediante CDN
 - Google Fonts
 
-No requiere instalación de dependencias ni compilación.
+No requiere dependencias locales, compiladores ni gestores de paquetes.
 
 ## Privacidad
 
-Las imágenes se leen y procesan dentro del navegador. LuminaGlass no incorpora bases de datos, seguimiento ni servicios de carga. Los recursos de terceros —Tailwind CSS, Lucide Icons y Google Fonts— pueden solicitarse desde sus respectivos CDN.
+Las imágenes se leen y procesan dentro del navegador mediante Canvas. LuminaGlass no utiliza una base de datos, no almacena fotografías ni realiza seguimiento propio.
+
+Tailwind CSS, Lucide Icons y Google Fonts pueden solicitar sus recursos desde CDN externos. La imagen que editas no se transmite a esos servicios.
 
 ## Compatibilidad
 
@@ -100,16 +114,16 @@ LuminaGlass funciona mejor en navegadores actuales compatibles con:
 
 - Canvas 2D
 - `backdrop-filter`
-- `Clipboard API`
-- `Web Share API` y compartir archivos
+- Clipboard API
+- Web Share API
 - `URL.createObjectURL`
 
-La función de compartir nativo depende de la compatibilidad del sistema y el navegador.
+Las funciones que dependan de APIs externas pueden variar según el sistema operativo y el navegador.
 
 ## Licencia
 
-Este proyecto está publicado bajo la licencia **Apache License 2.0**. Consulta el archivo [`LICENSE`](LICENSE) para conocer los términos completos.
+Este proyecto se distribuye bajo la [Licencia Apache 2.0](LICENSE).
 
 ## Autor
 
-Desarrollado por [programador777lolxddd-dot](https://github.com/programador777lolxddd-dot).
+Desarrollado por [@programador777lolxddd-dot](https://github.com/programador777lolxddd-dot).
