@@ -22,7 +22,8 @@ jobs:
       - name: Prepare static site
         run: |
           mkdir -p _site
-          cp LuminaGlass.html index.html _site/
+          cp index.html _site/index.html
+          cp index.html _site/LuminaGlass.html
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
